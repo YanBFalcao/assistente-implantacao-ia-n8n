@@ -32,4 +32,8 @@ Fluxo automatizado no **n8n** que expõe um chat com tema claro/escuro customiza
 * **Wiki / API GraphQL** — fonte documental consultada via HTTP Request
 
 ## 🖼️ Imagens e Vídeos
-
+![Execução do agente SAMIA](./SAMIA_execucao.gif)
+![Chat do agente](./CHAT%20AGENTE.jpg)
+![Base de conhecimento](./BASE%20DE%20CONHECIMENTO.jpg)
+![Execução do fluxo](./EXECU%C3%87%C3%83O%20FLUXO.jpg)
+![Fluxo no n8n](./FLUXO%20N8N.jpg)
