@@ -16,6 +16,7 @@ Fluxo automatizado no **n8n** que expõe um chat com tema claro/escuro customiza
 
 * **Stack:** n8n, LangChain nodes, Google Gemini Chat Model, GraphQL (Bearer Auth), JavaScript (`Code` nodes), CSS customizado
 * `assistente-implantacao-ia-n8n.json` — workflow exportado e higienizado para importação no n8n
+* `assets/` — capturas de tela e GIF de demonstração do projeto
 * `README.md` — documentação do repositório
 
 ## 🔍 Principais pontos levantados
@@ -32,8 +33,9 @@ Fluxo automatizado no **n8n** que expõe um chat com tema claro/escuro customiza
 * **Wiki / API GraphQL** — fonte documental consultada via HTTP Request
 
 ## 🖼️ Imagens e Vídeos
-![Execução do agente SAMIA](./SAMIA_execucao.gif)
-![Chat do agente](./CHAT%20AGENTE.jpg)
-![Base de conhecimento](./BASE%20DE%20CONHECIMENTO.jpg)
-![Execução do fluxo](./EXECU%C3%87%C3%83O%20FLUXO.jpg)
-![Fluxo no n8n](./FLUXO%20N8N.jpg)
+
+![Execução do agente SAMIA](./assets/SAMIA_execucao.gif)
+![Base de conhecimento](./assets/BASE%20DE%20CONHECIMENTO.jpg)
+![Chat do agente](./assets/CHAT%20AGENTE.jpg)
+![Execução do fluxo](./assets/EXECU%C3%87%C3%83O%20FLUXO.jpg)
+![Fluxo no n8n](./assets/FLUXO%20N8N.jpg)
