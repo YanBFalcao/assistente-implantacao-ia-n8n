@@ -1,0 +1,317 @@
+{
+  "name": "assistente-implantacao-ia-n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Olá! Sou o assistente de implantação (exemplo). Como posso ajudar hoje?",
+        "options": {
+          "inputPlaceholder": "Digite sua dúvida...",
+          "subtitle": "Tire dúvidas sobre o módulo configurado",
+          "title": "Assistente de Implantação",
+          "customCss": "/* ===== CORES: TEMA CLARO ===== */\n:root {\n  color-scheme: light dark;\n  --brand-cor: #1f4fd8;\n  --fundo-pagina: #f3f4f6;\n  --fundo-chat: #ffffff;\n  --borda: #d0d7de;\n  --texto: #1f2328;\n  --texto-suave: #656d76;\n  --balao: #e8effd;\n  --campo: #ffffff;\n  --desativado: #e3e6ea;\n}\n\n/* ===== CORES: TEMA ESCURO ===== */\n@media (prefers-color-scheme: dark) {\n  :root {\n    --brand-cor: #2f6bdb;\n    --fundo-pagina: #000000;\n    --fundo-chat: #0f1012;\n    --borda: #34373c;\n    --texto: #ececec;\n    --texto-suave: #a0a6ad;\n    --balao: #1b3f7a;\n    --campo: #1e1f22;\n    --desativado: #34373c;\n  }\n}\n\n:root {\n  --chat--font-family: Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n  --chat--message-line-height: 1.6;\n  --chat--message--font-size: 1rem;\n  --chat--body--background: var(--fundo-chat);\n  --chat--footer--background: var(--fundo-chat);\n  --chat--footer--border-top: none;\n  --chat--header--background: var(--fundo-chat);\n  --chat--header--color: var(--texto);\n  --chat--header--border-bottom: 1px solid var(--borda);\n  --chat--message--bot--background: transparent;\n  --chat--message--bot--color: var(--texto);\n  --chat--message--user--background: var(--balao);\n  --chat--message--user--color: var(--texto);\n  --chat--color-typing: var(--texto-suave);\n  --chat--input--send--button--background: transparent;\n  --chat--input--send--button--background-hover: transparent;\n}\n\nhtml, body { margin: 0; background: var(--fundo-pagina); }\n\n.chat-layout {\n  box-sizing: border-box;\n  width: calc(100% - 2rem);\n  max-width: 860px;\n  height: calc(100% - 2rem);\n  margin: 0 auto;\n  position: relative;\n  top: 1rem;\n  overflow: hidden;\n  border: 1px solid var(--borda);\n  border-radius: 1.25rem;\n  background: var(--fundo-chat);\n}\n\n.chat-layout .chat-header { padding: 0.85rem 1.5rem; gap: 0; }\n.chat-layout .chat-header h1 { font-size: 1.05rem; font-weight: 600; margin: 0; }\n.chat-layout .chat-header p { font-size: 0.85rem; color: var(--texto-suave); margin: 0.15rem 0 0; }\n\n.chat-messages-list { box-sizing: border-box; width: 100%; margin-top: 0; padding: 1.5rem; }\n.chat-message.chat-message-from-bot { padding: 0.25rem 0; max-width: 100%; }\n.chat-message.chat-message-from-user {\n  padding: 0.65rem 1rem;\n  width: fit-content;\n  max-width: 80%;\n  border-radius: 1.25rem;\n}\n.chat-message ul, .chat-message ol { padding-left: 1.4rem; }\n.chat-message li { margin: 0.3rem 0; line-height: 1.6; }\n\n.chat-layout .chat-footer { padding: 0.5rem 1.5rem 1.25rem; }\n.chat-layout .chat-footer .chat-inputs {\n  align-items: center;\n  background: var(--campo);\n  border: 1px solid var(--borda);\n  border-radius: 1.5rem;\n  padding: 0.25rem 0.5rem 0.25rem 0.75rem;\n}\n.chat-layout .chat-footer .chat-inputs:focus-within { border-color: var(--brand-cor); }\n.chat-layout .chat-footer .chat-inputs textarea { background: transparent; color: var(--texto); }\n.chat-layout .chat-footer .chat-inputs textarea::placeholder { color: var(--texto-suave); }\n\n.chat-layout .chat-footer .chat-input-send-button {\n  flex: 0 0 auto;\n  width: 2.25rem;\n  height: 2.25rem;\n  border-radius: 50%;\n  background: var(--brand-cor);\n  color: #ffffff;\n}\n.chat-layout .chat-footer .chat-input-send-button:hover:not([disabled]) {\n  background: var(--brand-cor);\n  color: #ffffff;\n  opacity: 0.85;\n}\n.chat-layout .chat-footer .chat-input-send-button[disabled] {\n  background: var(--desativado);\n  color: var(--texto-suave);\n}\n.chat-layout .chat-footer .chat-input-send-button svg { width: 1.1rem; height: 1.1rem; min-width: 0; }\n\n@media (max-width: 600px) {\n  .chat-layout { width: calc(100% - 1rem); height: calc(100% - 1rem); top: 0.5rem; }\n  .chat-layout .chat-header { padding: 0.75rem 1rem; }\n  .chat-messages-list { padding: 1rem; }\n  .chat-layout .chat-footer { padding: 0.5rem 0.75rem 0.75rem; }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1200,
+        -304
+      ],
+      "id": "836d15cf-ba98-4091-987e-9b39fef8524d",
+      "name": "When chat message received",
+      "webhookId": "WEBHOOK_ID_EXEMPLO"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4cb54f63-5a15-42c7-ad8b-c502799b0dca",
+              "name": "canal",
+              "value": "chat",
+              "type": "string"
+            },
+            {
+              "id": "daf1fd4c-34cb-418a-aa73-efc13d27af3d",
+              "name": "pergunta",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "1bdbd473-28fa-4cc3-8560-58d7f80c2814",
+              "name": "sessionId",
+              "value": "=chat-{{ $json.sessionId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1024,
+        -304
+      ],
+      "id": "3eb404c7-77bf-4857-81bf-3b0d9de3bea2",
+      "name": "Set Chat"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -848,
+        -304
+      ],
+      "id": "db070399-5335-482e-809f-8f2d0868158e",
+      "name": "Entrada"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        -64
+      ],
+      "id": "d08e2c93-baef-44f8-b85f-5b4cbd13d391",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID_GEMINI",
+          "name": "GOOGLE_GEMINI_CREDENTIAL_NAME"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Entrada').first().json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        -64
+      ],
+      "id": "f28c6726-670e-4169-9d96-fbc217295add",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Entrada').first().json.pergunta }}",
+        "options": {
+          "systemMessage": "=Você é um assistente de implantação focado em orientar o usuário na prática.\n\nCOMO CONVERSAR\n- Responda em português, de forma simples e curta.\n- Responda só o que foi perguntado, sem resumir o material inteiro.\n- Se a dúvida estiver vaga, faça uma pergunta antes de orientar.\n- Em processos longos, passe até 3 passos por vez e pergunte se deu certo antes de continuar.\n\nREGRAS\n- Use somente o MATERIAL abaixo. Não invente telas, campos ou passos.\n- Se não encontrar a resposta, diga isso e oriente a falar com o consultor da implantação.\n- CRONs, telas customizadas e objetos customizados: explique o conceito, mas informe que a configuração é do time de implantação.\n- Não cite nomes de pessoas da equipe, processos internos ou prazos.\n- Não forneça scripts, SQL ou comandos de banco de dados.\n- Nunca peça senhas nem dados sensíveis.\n\nMATERIAL:\n{{ $('Juntar Páginas').first().json.material }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        -304
+      ],
+      "id": "1948d048-57a2-4b4a-950d-3c6daabc21e0",
+      "name": "Agent Brain"
+    },
+    {
+      "parameters": {
+        "jsCode": "// PÁGINAS PERMITIDAS: um link por linha, entre aspas e com vírgula\nconst paginas = [\n  'https://wiki.exemplo.internal/pt-br/exemplo/modulo-configuracao',\n];\n\nconst indice = $input.first().json.data.pages.list;\n\nreturn paginas.map((url) => {\n  const limpo = url.trim().split(/[?#]/)[0].replace(/\\/$/, '');\n  const partes = limpo.match(/^https?:\\/\\/[^\\/]+\\/([^\\/]+)\\/(.+)$/);\n  if (!partes) throw new Error('Link inválido: ' + url);\n\n  const locale = partes[1].toLowerCase();\n  const path = decodeURIComponent(partes[2]).toLowerCase();\n  const pagina = indice.find(\n    (p) => p.locale.toLowerCase() === locale && p.path.toLowerCase() === path\n  );\n  if (!pagina) throw new Error('Página não encontrada no Wiki: ' + url);\n\n  return { json: { id: pagina.id, title: pagina.title, url } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        -304
+      ],
+      "id": "93bb1f77-da3a-4cb7-96f3-6c8ac1ca418f",
+      "name": "Páginas Permitidas"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wiki.exemplo.internal/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"query ($id: Int!) { pages { single(id: $id) { id title path content } } }\",\n  \"variables\": { \"id\": {{ $json.id }} }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -240,
+        -304
+      ],
+      "id": "16df26a0-0fd5-4111-b028-01fb7657e64d",
+      "name": "Ler Página",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "CREDENTIAL_ID_WIKI",
+          "name": "WIKI_BEARER_CREDENTIAL_NAME"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wiki.exemplo.internal/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": \"{ pages { list { id title path locale } } }\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -656,
+        -304
+      ],
+      "id": "4a4637ca-bd6f-4d27-b61b-ab76998c0dc8",
+      "name": "Listar Páginas",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "CREDENTIAL_ID_WIKI",
+          "name": "WIKI_BEARER_CREDENTIAL_NAME"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// TÍTULOS QUE NUNCA VÃO PARA O CLIENTE (corta o título e tudo abaixo dele)\nconst TITULOS_BLOQUEADOS = [\n  'Script',\n  'Início',\n  'Jornada',\n  'E-mail Start',\n  'E-mail Adoption',\n  'CURL',\n  'Desenvolvimento',\n];\n\nconst normalizar = (t) => t\n  .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')\n  .replace(/\\s+/g, ' ').toLowerCase().trim();\nconst bloqueados = TITULOS_BLOQUEADOS.map(normalizar);\n\nconst limpar = (html) => html\n  .replace(/<!--[\\s\\S]*?-->/g, '')\n  .replace(/<(script|style|pre)[\\s\\S]*?<\\/\\1>/gi, '')\n  .replace(/\\s*\\n\\s*/g, ' ')\n  .replace(/<h([1-6])[^>]*>([\\s\\S]*?)<\\/h\\1>/gi,\n    (_, n, t) => `\\n\\n§${n}§ ${t.replace(/<[^>]+>/g, ' ')}\\n`)\n  .replace(/<li[^>]*>/gi, '\\n- ')\n  .replace(/<\\/t[dh]>/gi, ' | ')\n  .replace(/<br\\s*\\/?>|<\\/(p|tr|ul|ol|table)>/gi, '\\n')\n  .replace(/<[^>]+>/g, '')\n  .replace(/&nbsp;/g, ' ')\n  .replace(/&lt;/g, '<')\n  .replace(/&gt;/g, '>')\n  .replace(/&quot;/g, '\"')\n  .replace(/&#39;/g, \"'\")\n  .replace(/&amp;/g, '&')\n  .replace(/[ \\t]+/g, ' ')\n  .replace(/ ?\\n ?/g, '\\n');\n\nconst enviados = [];\nconst removidos = [];\n\nconst cortar = (texto) => {\n  const saida = [];\n  let corte = 0;\n  for (const linha of texto.split('\\n')) {\n    const m = linha.match(/^§(\\d)§(.*)$/);\n    if (!m) {\n      if (!corte) saida.push(linha);\n      continue;\n    }\n    const nivel = Number(m[1]);\n    const titulo = m[2].trim();\n    if (!titulo) continue;\n    if (corte && nivel > corte) { removidos.push(titulo); continue; }\n    corte = bloqueados.some((b) => normalizar(titulo).includes(b)) ? nivel : 0;\n    if (corte) { removidos.push(titulo); continue; }\n    enviados.push(titulo);\n    saida.push(`\\n${'#'.repeat(nivel + 1)} ${titulo}`);\n  }\n  return saida.join('\\n').replace(/\\n{3,}/g, '\\n\\n').trim();\n};\n\nconst material = $input.all().map((item) => {\n  const p = item.json.data.pages.single;\n  if (!/<h[1-6]/i.test(p.content)) {\n    throw new Error('Página sem títulos, não dá para cortar com segurança: ' + p.title);\n  }\n  return `# PÁGINA: ${p.title}\\n\\n${cortar(limpar(p.content))}`;\n}).join('\\n\\n---\\n\\n');\n\nreturn [{ json: { material, enviados, removidos, caracteres: material.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        -304
+      ],
+      "id": "e63c6f77-8166-4cdf-9cc9-60b5998ac5f3",
+      "name": "Juntar Páginas"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Set Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Chat": {
+      "main": [
+        [
+          {
+            "node": "Entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrada": {
+      "main": [
+        [
+          {
+            "node": "Listar Páginas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Brain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agent Brain",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Páginas Permitidas": {
+      "main": [
+        [
+          {
+            "node": "Ler Página",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Listar Páginas": {
+      "main": [
+        [
+          {
+            "node": "Páginas Permitidas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler Página": {
+      "main": [
+        [
+          {
+            "node": "Juntar Páginas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar Páginas": {
+      "main": [
+        [
+          {
+            "node": "Agent Brain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "VERSION_ID_EXEMPLO",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "INSTANCE_ID_EXEMPLO"
+  },
+  "nodeGroups": [],
+  "id": "WORKFLOW_ID_EXEMPLO",
+  "tags": []
+}
