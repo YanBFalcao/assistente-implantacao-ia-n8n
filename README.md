@@ -34,8 +34,17 @@ Fluxo automatizado no **n8n** que expõe um chat com tema claro/escuro customiza
 
 ## 🖼️ Imagens e Vídeos
 
-![Execução do agente SAMIA](./assets/SAMIA_execucao.gif)
-![Base de conhecimento](./assets/BASE%20DE%20CONHECIMENTO.jpg)
-![Chat do agente](./assets/CHAT%20AGENTE.jpg)
-![Execução do fluxo](./assets/EXECU%C3%87%C3%83O%20FLUXO.jpg)
-![Fluxo no n8n](./assets/FLUXO%20N8N.jpg)
+* **Fluxo completo no n8n:** visão geral dos nós de entrada, consulta ao Wiki, higienização do HTML e agente de IA.  
+  ![Fluxo no n8n](./assets/FLUXO%20N8N.jpg)
+
+* **Base de conhecimento:** estrutura/páginas de documentação utilizadas como fonte para responder dúvidas de implantação.  
+  ![Base de conhecimento](./assets/BASE%20DE%20CONHECIMENTO.jpg)
+
+* **Execução do fluxo:** acompanhamento do processamento dos nós e retorno dos dados no n8n.  
+  ![Execução do fluxo](./assets/EXECU%C3%87%C3%83O%20FLUXO.jpg)
+
+* **Chat do agente:** interface de conversação com o assistente para tirar dúvidas práticas do sistema.  
+  ![Chat do agente](./assets/CHAT%20AGENTE.jpg)
+
+* **Execução do agente em vídeo/GIF:** demonstração ponta a ponta da pergunta do usuário até a resposta gerada.  
+  ![Execução do agente SAMIA](./assets/SAMIA_execucao.gif)
